@@ -220,8 +220,8 @@ Toute modification ou distribution doit conserver cette mention.
         </div>
     </header>
 
-    <!-- CONTENEUR DE NOTIFICATIONS TOAST -->
-    <div id="toast-container" class="fixed top-20 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+    <!-- CONTENEUR DE NOTIFICATIONS TOAST (EN BAS À DROITE POUR NE JAMAIS MASQUER LES ONGLETS) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- =================================================================== -->
     <!-- PAGE 1 : PRÉSENTATION SYNTHÉTIQUE, COMPTEURS & APPEL PIONNIERS 2027 -->
@@ -1376,8 +1376,9 @@ Toute modification ou distribution doit conserver cette mention.
                             <button
                                 type="button"
                                 id="op-tab-overview"
+                                data-op-tab="overview"
                                 onclick="app.switchOpTab('overview')"
-                                class="op-tab-btn px-3.5 py-2 rounded text-xs font-bold bg-dixdark text-white transition flex items-center gap-1.5 cursor-pointer"
+                                class="op-tab-btn px-3.5 py-2 text-xs font-bold bg-dixdark text-white border border-dixdark transition flex items-center gap-1.5 cursor-pointer"
                             >
                                 <i class="fa-solid fa-map-location-dot"></i>
                                 <span>Tour de Contrôle &amp; Carte</span>
@@ -1385,28 +1386,31 @@ Toute modification ou distribution doit conserver cette mention.
                             <button
                                 type="button"
                                 id="op-tab-lots"
+                                data-op-tab="lots"
                                 onclick="app.switchOpTab('lots')"
-                                class="op-tab-btn px-3.5 py-2 rounded text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer"
+                                class="op-tab-btn px-3.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer"
                             >
-                                <i class="fa-solid fa-tractor text-dixgreen"></i>
+                                <i class="fa-solid fa-tractor"></i>
                                 <span>1. Proposer des Lots</span>
                             </button>
                             <button
                                 type="button"
                                 id="op-tab-transfo"
+                                data-op-tab="transfo"
                                 onclick="app.switchOpTab('transfo')"
-                                class="op-tab-btn px-3.5 py-2 rounded text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer"
+                                class="op-tab-btn px-3.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer"
                             >
-                                <i class="fa-solid fa-fire-burner text-amber-600"></i>
+                                <i class="fa-solid fa-fire-burner"></i>
                                 <span>2. Organiser Transformations</span>
                             </button>
                             <button
                                 type="button"
                                 id="op-tab-distrib"
+                                data-op-tab="distrib"
                                 onclick="app.switchOpTab('distrib')"
-                                class="op-tab-btn px-3.5 py-2 rounded text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer"
+                                class="op-tab-btn px-3.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer"
                             >
-                                <i class="fa-solid fa-box-open text-sky-600"></i>
+                                <i class="fa-solid fa-box-open"></i>
                                 <span>3. Distribuer les Bocaux</span>
                             </button>
                         </div>
@@ -1414,84 +1418,73 @@ Toute modification ou distribution doit conserver cette mention.
                 </div>
             </section>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+            <div id="op-workspace" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-                <!-- KPI TEMPS RÉEL (SANS BORDURES LATÉRALES) -->
+                <!-- KPI TEMPS RÉEL CLIQUABLES (SANS BORDURES LATÉRALES) -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white rounded-md shadow-sm border border-slate-200 p-4">
+                    <button type="button" onclick="app.switchOpTab('lots')" class="text-left bg-white shadow-sm border border-slate-200 hover:border-dixgreen p-4 transition cursor-pointer">
                         <div class="text-slate-500 text-[11px] font-bold uppercase flex items-center justify-between">
                             <span>Lots proposés</span>
                             <i class="fa-solid fa-tractor text-dixgreen"></i>
                         </div>
                         <div id="op-kpi-lots" class="text-2xl sm:text-3xl font-heading font-bold text-dixgreen mt-1">2,7 T</div>
                         <div id="op-kpi-lots-sub" class="text-[11px] text-slate-400">2 lots disponibles</div>
-                    </div>
-                    <div class="bg-white rounded-md shadow-sm border border-slate-200 p-4">
+                    </button>
+                    <button type="button" onclick="app.switchOpTab('transfo')" class="text-left bg-white shadow-sm border border-slate-200 hover:border-amber-500 p-4 transition cursor-pointer">
                         <div class="text-slate-500 text-[11px] font-bold uppercase flex items-center justify-between">
                             <span>Fournées en cours (La Cité)</span>
                             <i class="fa-solid fa-fire-burner text-amber-600"></i>
                         </div>
                         <div id="op-kpi-fournees" class="text-2xl sm:text-3xl font-heading font-bold text-amber-600 mt-1">1 000 bocaux</div>
                         <div id="op-kpi-fournees-sub" class="text-[11px] text-slate-400">10 cycles programmés</div>
-                    </div>
-                    <div class="bg-white rounded-md shadow-sm border border-slate-200 p-4">
+                    </button>
+                    <button type="button" onclick="app.switchOpTab('distrib')" class="text-left bg-white shadow-sm border border-slate-200 hover:border-sky-600 p-4 transition cursor-pointer">
                         <div class="text-slate-500 text-[11px] font-bold uppercase flex items-center justify-between">
                             <span>Stock disponible (BA14)</span>
                             <i class="fa-solid fa-warehouse text-sky-600"></i>
                         </div>
                         <div id="op-kpi-stock" class="text-2xl sm:text-3xl font-heading font-bold text-sky-700 mt-1">1 400 bocaux</div>
                         <div class="text-[11px] text-slate-400">Prêts à distribuer à 0 €</div>
-                    </div>
-                    <div class="bg-white rounded-md shadow-sm border border-slate-200 p-4">
+                    </button>
+                    <button type="button" onclick="app.switchOpTab('distrib')" class="text-left bg-white shadow-sm border border-slate-200 hover:border-dixdark p-4 transition cursor-pointer">
                         <div class="text-slate-500 text-[11px] font-bold uppercase flex items-center justify-between">
                             <span>Bocaux déjà distribués</span>
                             <i class="fa-solid fa-hand-holding-heart text-dixdark"></i>
                         </div>
                         <div id="op-kpi-distrib" class="text-2xl sm:text-3xl font-heading font-bold text-dixdark mt-1">800 bocaux</div>
                         <div id="op-kpi-distrib-sub" class="text-[11px] text-slate-400">Soit 1 600 portions solidaires</div>
-                    </div>
+                    </button>
                 </div>
 
-                <!-- FRISE CHRONOLOGIQUE DES CAMPAGNES -->
-                <div class="bg-white rounded-md shadow-sm border border-slate-200 p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-slate-100 pb-2.5">
-                        <h2 class="font-heading text-lg uppercase text-dixdark font-semibold flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-days text-dixgreen"></i>
-                            <span>Calendrier Partagé des Récoltes, Fournées &amp; Distributions</span>
-                        </h2>
-                        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
-                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-dixgreen inline-block"></span> Lot proposé</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-amber-500 inline-block"></span> Transformation Cité</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-sky-600 inline-block"></span> Distribution BA14 / CCAS</span>
-                        </div>
-                    </div>
-                    <div id="op-timeline" class="timeline-container">
-                        <!-- Généré par JS -->
-                    </div>
-                </div>
-
-                <!-- SOUS-VUE 0 : TOUR DE CONTRÔLE & CARTE DU BASSIN CAENNAIS -->
-                <div id="subview-overview" class="op-subview active">
+                <!-- SOUS-VUE 0 : TOUR DE CONTRÔLE, CARTE DU BASSIN CAENNAIS & CALENDRIER -->
+                <div id="subview-overview" class="op-subview active space-y-6">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-7 bg-white rounded-md shadow-sm border border-slate-200 p-5">
-                            <div class="flex items-center justify-between mb-3">
-                                <h3 class="font-heading text-lg uppercase text-dixdark font-semibold">
-                                    <i class="fa-solid fa-map-pin text-dixgreen mr-1.5"></i> Carte des flux sur le Bassin Caennais
-                                </h3>
-                                <span class="text-xs text-slate-500">Bretteville-sur-Odon ↔ Hérouville-Saint-Clair</span>
+                        <div class="lg:col-span-7 bg-white shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                    <h3 class="font-heading text-lg uppercase text-dixdark font-semibold">
+                                        <i class="fa-solid fa-map-pin text-dixgreen mr-1.5"></i> Carte des flux sur le Bassin Caennais
+                                    </h3>
+                                    <span class="text-xs text-slate-500">Bretteville-sur-Odon ↔ Hérouville-Saint-Clair</span>
+                                </div>
+                                <div id="bassin-map" class="border border-slate-200"></div>
                             </div>
-                            <div id="bassin-map"></div>
+                            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-4 text-[11px] font-semibold text-slate-600">
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-dixgreen inline-block"></span> Lots agricoles proposés</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-amber-500 inline-block"></span> Atelier La Cité (Hérouville)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-sky-600 inline-block"></span> Stockage BA14 (Bretteville)</span>
+                            </div>
                         </div>
 
-                        <div class="lg:col-span-5 bg-white rounded-md shadow-sm border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+                        <div class="lg:col-span-5 bg-white shadow-sm border border-slate-200 p-5 flex flex-col justify-between space-y-4">
                             <div>
                                 <h3 class="font-heading text-lg uppercase text-dixdark font-semibold mb-3">
                                     <i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i> Actions rapides de coordination
                                 </h3>
                                 <div class="space-y-3">
-                                    <button type="button" onclick="app.toggleModal('modal-new-lot')" class="w-full p-3.5 rounded border border-slate-200 bg-slate-50 hover:border-dixgreen hover:bg-emerald-50/40 text-left transition flex items-center justify-between cursor-pointer">
+                                    <button type="button" onclick="app.toggleModal('modal-new-lot')" class="w-full p-3.5 border border-slate-200 bg-slate-50 hover:border-dixgreen hover:bg-emerald-50/40 text-left transition flex items-center justify-between cursor-pointer">
                                         <div class="flex items-center gap-3">
-                                            <span class="w-9 h-9 rounded bg-dixgreen text-white flex items-center justify-center"><i class="fa-solid fa-plus"></i></span>
+                                            <span class="w-9 h-9 bg-dixgreen text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-plus"></i></span>
                                             <div>
                                                 <span class="font-bold text-sm text-slate-800 block">Déclarer un lot agricole</span>
                                                 <span class="text-xs text-slate-500">Surplus maraîcher, coopérative ou grossiste</span>
@@ -1500,9 +1493,9 @@ Toute modification ou distribution doit conserver cette mention.
                                         <i class="fa-solid fa-chevron-right text-slate-400"></i>
                                     </button>
 
-                                    <button type="button" onclick="app.switchOpTab('transfo')" class="w-full p-3.5 rounded border border-slate-200 bg-slate-50 hover:border-amber-500 hover:bg-amber-50/40 text-left transition flex items-center justify-between cursor-pointer">
+                                    <button type="button" onclick="app.switchOpTab('transfo', true)" class="w-full p-3.5 border border-slate-200 bg-slate-50 hover:border-amber-500 hover:bg-amber-50/40 text-left transition flex items-center justify-between cursor-pointer">
                                         <div class="flex items-center gap-3">
-                                            <span class="w-9 h-9 rounded bg-amber-500 text-white flex items-center justify-center"><i class="fa-solid fa-fire-burner"></i></span>
+                                            <span class="w-9 h-9 bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-fire-burner"></i></span>
                                             <div>
                                                 <span class="font-bold text-sm text-slate-800 block">Planifier une fournée à La Cité</span>
                                                 <span class="text-xs text-slate-500">Affecter une recette, des cycles et des bénévoles</span>
@@ -1511,9 +1504,9 @@ Toute modification ou distribution doit conserver cette mention.
                                         <i class="fa-solid fa-chevron-right text-slate-400"></i>
                                     </button>
 
-                                    <button type="button" onclick="app.switchOpTab('distrib')" class="w-full p-3.5 rounded border border-slate-200 bg-slate-50 hover:border-sky-600 hover:bg-sky-50/40 text-left transition flex items-center justify-between cursor-pointer">
+                                    <button type="button" onclick="app.switchOpTab('distrib', true)" class="w-full p-3.5 border border-slate-200 bg-slate-50 hover:border-sky-600 hover:bg-sky-50/40 text-left transition flex items-center justify-between cursor-pointer">
                                         <div class="flex items-center gap-3">
-                                            <span class="w-9 h-9 rounded bg-sky-600 text-white flex items-center justify-center"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                                            <span class="w-9 h-9 bg-sky-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-hand-holding-heart"></i></span>
                                             <div>
                                                 <span class="font-bold text-sm text-slate-800 block">Distribuer des bocaux en stock</span>
                                                 <span class="text-xs text-slate-500">Associations BA14, CCAS &amp; ateliers nutrition</span>
@@ -1524,17 +1517,35 @@ Toute modification ou distribution doit conserver cette mention.
                                 </div>
                             </div>
 
-                            <div class="bg-slate-50 rounded p-3.5 border border-slate-200 text-xs text-slate-600">
+                            <div class="bg-slate-50 p-3.5 border border-slate-200 text-xs text-slate-600">
                                 <strong class="text-dixdark block mb-1"><i class="fa-solid fa-boxes-stacked mr-1"></i> Organisation logistique :</strong>
                                 Collecte privilégiée en caisses plastiques réemployables ou palox, stockage tampon à la <strong>Banque Alimentaire (Bretteville-sur-Odon)</strong> et navettes régulières vers <strong>La Cité de l'Alimentation (Hérouville-Saint-Clair)</strong>.
                             </div>
                         </div>
                     </div>
+
+                    <!-- FRISE CHRONOLOGIQUE DES CAMPAGNES -->
+                    <div class="bg-white shadow-sm border border-slate-200 p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-slate-100 pb-2.5">
+                            <h2 class="font-heading text-lg uppercase text-dixdark font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-days text-dixgreen"></i>
+                                <span>Calendrier Partagé des Récoltes, Fournées &amp; Distributions</span>
+                            </h2>
+                            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-dixgreen inline-block"></span> Lot proposé</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-amber-500 inline-block"></span> Transformation Cité</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-sky-600 inline-block"></span> Distribution BA14 / CCAS</span>
+                            </div>
+                        </div>
+                        <div id="op-timeline" class="timeline-container">
+                            <!-- Généré par JS -->
+                        </div>
+                    </div>
                 </div>
 
                 <!-- SOUS-VUE 1 : PROPOSER DES LOTS AGRICOLES -->
-                <div id="subview-lots" class="op-subview space-y-4">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white p-5 rounded-md border border-slate-200 shadow-sm">
+                <div id="subview-lots" class="op-subview hidden space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white p-5 border border-slate-200 shadow-sm">
                         <div>
                             <h3 class="font-heading text-2xl uppercase text-dixdark font-bold">1. Lots Agricoles Proposés</h3>
                             <p class="text-xs sm:text-sm text-slate-500">Déclarez un surplus homogène (500 kg à 2 tonnes+) pour organiser son enlèvement et sa mise en bocal.</p>
@@ -1542,7 +1553,7 @@ Toute modification ou distribution doit conserver cette mention.
                         <button
                             type="button"
                             onclick="app.toggleModal('modal-new-lot')"
-                            class="bg-dixgreen hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded transition flex items-center gap-2 text-sm cursor-pointer shrink-0"
+                            class="bg-dixgreen hover:bg-emerald-700 text-white font-bold px-5 py-2.5 transition flex items-center gap-2 text-sm cursor-pointer shrink-0"
                         >
                             <i class="fa-solid fa-plus"></i>
                             <span>Proposer un nouveau lot</span>
@@ -1555,7 +1566,7 @@ Toute modification ou distribution doit conserver cette mention.
                 </div>
 
                 <!-- SOUS-VUE 2 : ORGANISER LES TRANSFORMATIONS (ATELIER CITÉ) -->
-                <div id="subview-transfo" class="op-subview space-y-5">
+                <div id="subview-transfo" class="op-subview hidden space-y-5">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-5 bg-white rounded-md border border-slate-200 shadow-sm p-5 space-y-3">
                             <h3 class="font-heading text-lg uppercase text-dixdark font-semibold border-b pb-2">
@@ -1623,7 +1634,7 @@ Toute modification ou distribution doit conserver cette mention.
                 </div>
 
                 <!-- SOUS-VUE 3 : DISTRIBUER LES BOCAUX (BA14, CCAS, ATELIERS) -->
-                <div id="subview-distrib" class="op-subview space-y-5">
+                <div id="subview-distrib" class="op-subview hidden space-y-5">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-7 bg-white rounded-md border border-slate-200 shadow-sm p-5 space-y-4">
                             <div class="flex items-center justify-between border-b pb-2">
@@ -2158,6 +2169,7 @@ Toute modification ou distribution doit conserver cette mention.
             // Initialisation générale au chargement
             init: function () {
                 try {
+                    this.bindOpTabButtons();
                     this.updateHeroPledgeUI();
                     this.animateCounters();
                     this.computeMecene();
@@ -2167,6 +2179,17 @@ Toute modification ou distribution doit conserver cette mention.
                 } catch (err) {
                     console.error('Erreur initialisation application :', err);
                 }
+            },
+
+            // Attachement explicite des écouteurs sur les 4 onglets opérationnels
+            bindOpTabButtons: function () {
+                document.querySelectorAll('[data-op-tab]').forEach(btn => {
+                    btn.onclick = (e) => {
+                        e.preventDefault();
+                        const tabKey = btn.getAttribute('data-op-tab');
+                        if (tabKey) this.switchOpTab(tabKey, true);
+                    };
+                });
             },
 
             // Rendu des logos des Donateurs & Entreprises Mécènes en pied de page
@@ -2692,18 +2715,27 @@ Toute modification ou distribution doit conserver cette mention.
                 this.showToast('Session opérationnelle fermée.');
             },
 
-            switchOpTab: function (tabKey) {
+            switchOpTab: function (tabKey, shouldScroll = false) {
                 const tabs = ['overview', 'lots', 'transfo', 'distrib'];
+                const activeStyles = {
+                    overview: 'op-tab-btn px-3.5 py-2 text-xs font-bold bg-dixdark text-white border border-dixdark transition flex items-center gap-1.5 cursor-pointer',
+                    lots: 'op-tab-btn px-3.5 py-2 text-xs font-bold bg-dixgreen text-white border border-dixgreen transition flex items-center gap-1.5 cursor-pointer',
+                    transfo: 'op-tab-btn px-3.5 py-2 text-xs font-bold bg-amber-500 text-slate-950 border border-amber-500 transition flex items-center gap-1.5 cursor-pointer',
+                    distrib: 'op-tab-btn px-3.5 py-2 text-xs font-bold bg-sky-600 text-white border border-sky-600 transition flex items-center gap-1.5 cursor-pointer'
+                };
+                const inactiveStyle = 'op-tab-btn px-3.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer';
+
                 tabs.forEach(t => {
                     const sub = document.getElementById(`subview-${t}`);
                     const btn = document.getElementById(`op-tab-${t}`);
-                    if (sub) sub.classList.toggle('active', t === tabKey);
+                    const isMatch = t === tabKey;
+
+                    if (sub) {
+                        sub.classList.toggle('active', isMatch);
+                        sub.classList.toggle('hidden', !isMatch);
+                    }
                     if (btn) {
-                        if (t === tabKey) {
-                            btn.className = 'op-tab-btn px-3.5 py-2 text-xs font-bold bg-dixdark text-white transition flex items-center gap-1.5 cursor-pointer';
-                        } else {
-                            btn.className = 'op-tab-btn px-3.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer';
-                        }
+                        btn.className = isMatch ? (activeStyles[t] || activeStyles.overview) : inactiveStyle;
                     }
                 });
 
@@ -2711,11 +2743,19 @@ Toute modification ou distribution doit conserver cette mention.
                     setTimeout(() => {
                         this.initMap();
                         if (this.map) this.map.invalidateSize();
-                    }, 100);
+                    }, 80);
+                }
+
+                if (shouldScroll) {
+                    const ws = document.getElementById('op-workspace');
+                    if (ws) {
+                        const topY = ws.getBoundingClientRect().top + window.scrollY - 72;
+                        window.scrollTo({ top: Math.max(0, topY), behavior: 'smooth' });
+                    }
                 }
             },
 
-            // Carte territoriale du Bassin Caennais (Leaflet)
+            // Carte territoriale du Bassin Caennais (Plan IGN Géoplateforme officiel sans clé API + repli Esri Topographique)
             initMap: function () {
                 try {
                     if (typeof L === 'undefined') return;
@@ -2723,11 +2763,44 @@ Toute modification ou distribution doit conserver cette mention.
                     if (!container) return;
 
                     if (!this.map) {
-                        this.map = L.map('bassin-map').setView([49.185, -0.39], 10);
-                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                            maxZoom: 18,
-                            attribution: '&copy; OpenStreetMap'
-                        }).addTo(this.map);
+                        this.map = L.map('bassin-map').setView([49.205, -0.45], 10);
+
+                        const ignTiles = L.tileLayer(
+                            'https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM_0_19&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+                            {
+                                maxZoom: 18,
+                                attribution: '&copy; IGN Géoplateforme'
+                            }
+                        );
+
+                        const esriTiles = L.tileLayer(
+                            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+                            {
+                                maxZoom: 18,
+                                attribution: '&copy; Esri &copy; OpenStreetMap'
+                            }
+                        );
+
+                        let fallbackApplied = false;
+                        ignTiles.on('tileerror', () => {
+                            if (fallbackApplied || !this.map) return;
+                            fallbackApplied = true;
+                            if (this.map.hasLayer(ignTiles)) {
+                                this.map.removeLayer(ignTiles);
+                            }
+                            esriTiles.addTo(this.map);
+                        });
+
+                        ignTiles.addTo(this.map);
+                        L.control.layers(
+                            {
+                                'Plan IGN (France)': ignTiles,
+                                'Carte Topographique': esriTiles
+                            },
+                            null,
+                            { position: 'topright' }
+                        ).addTo(this.map);
+
                         this.mapLayerGroup = L.layerGroup().addTo(this.map);
                     }
                     this.refreshMapMarkers();
@@ -2749,6 +2822,7 @@ Toute modification ou distribution doit conserver cette mention.
 
                 const citeCoords = [49.204, -0.326];
                 const ba14Coords = [49.168, -0.414];
+                const boundsPoints = [citeCoords, ba14Coords];
 
                 L.marker(citeCoords, { icon: makePin('#d97706', 'fa-fire-burner') })
                     .bindPopup("<strong>La Cité de l'Alimentation</strong><br>Atelier de transformation (Hérouville-Saint-Clair)")
@@ -2766,11 +2840,16 @@ Toute modification ou distribution doit conserver cette mention.
 
                 db.lots.forEach(lot => {
                     if (lot.lat && lot.lng) {
+                        boundsPoints.push([lot.lat, lot.lng]);
                         L.marker([lot.lat, lot.lng], { icon: makePin('#549e39', 'fa-carrot') })
                             .bindPopup(`<strong>${lot.produit} (${this.fmtInt(lot.kg)} kg)</strong><br>${lot.producteur} — ${lot.commune}<br>Statut : ${lot.statut}`)
                             .addTo(this.mapLayerGroup);
                     }
                 });
+
+                if (boundsPoints.length >= 2) {
+                    this.map.fitBounds(boundsPoints, { padding: [36, 36], maxZoom: 11 });
+                }
             },
 
             renderPortalAll: function () {
@@ -3168,6 +3247,7 @@ Toute modification ou distribution doit conserver cette mention.
             }
         };
 
+        window.app = app;
         window.addEventListener('DOMContentLoaded', () => {
             app.init();
         });
