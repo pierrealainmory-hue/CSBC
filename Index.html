@@ -1284,6 +1284,50 @@ Toute modification ou distribution doit conserver cette mention.
                         <span>Se connecter</span>
                     </button>
 
+                    <!-- Accès démonstration en 1 clic -->
+                    <div class="pt-4 border-t border-slate-200 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-dixdark">
+                                <i class="fa-solid fa-eye text-dixgreen mr-1"></i> Espace démo (accès en 1 clic)
+                            </span>
+                            <span class="text-[10px] text-slate-400 font-semibold">4 profils</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button
+                                type="button"
+                                onclick="app.demoPortalLogin('COORD')"
+                                class="p-2.5 border border-slate-200 bg-slate-50 hover:border-dixdark hover:bg-white text-left transition cursor-pointer"
+                            >
+                                <span class="font-heading text-xs uppercase font-bold text-dixdark block">Coordination</span>
+                                <span class="text-[10px] text-slate-500 block">Vue globale &amp; carte</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="app.demoPortalLogin('SOLAAL')"
+                                class="p-2.5 border border-slate-200 bg-slate-50 hover:border-dixgreen hover:bg-emerald-50/40 text-left transition cursor-pointer"
+                            >
+                                <span class="font-heading text-xs uppercase font-bold text-dixgreen block">SOLAAL Normandie</span>
+                                <span class="text-[10px] text-slate-500 block">1. Proposer des lots</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="app.demoPortalLogin('CITE')"
+                                class="p-2.5 border border-slate-200 bg-slate-50 hover:border-amber-500 hover:bg-amber-50/40 text-left transition cursor-pointer"
+                            >
+                                <span class="font-heading text-xs uppercase font-bold text-amber-700 block">La Cité</span>
+                                <span class="text-[10px] text-slate-500 block">2. Transformations</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="app.demoPortalLogin('BA14')"
+                                class="p-2.5 border border-slate-200 bg-slate-50 hover:border-sky-600 hover:bg-sky-50/40 text-left transition cursor-pointer"
+                            >
+                                <span class="font-heading text-xs uppercase font-bold text-sky-700 block">Banque Alimentaire</span>
+                                <span class="text-[10px] text-slate-500 block">3. Distributions</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="pt-3 border-t border-slate-100 text-center text-xs text-slate-500">
                         Besoin d'un accès partenaire ?
                         <a href="mailto:remi.noel@caen-metropole.fr?subject=Acc%C3%A8s%20Espace%20Op%C3%A9rationnel%20-%20Conserverie%20Solidaire" class="text-dixdark font-bold hover:underline">
@@ -1307,7 +1351,7 @@ Toute modification ou distribution doit conserver cette mention.
                                 <i class="fa-solid fa-lock-open mr-1"></i> Session privée active
                             </span>
                             <span id="portail-user-label" class="text-xs font-bold text-slate-700">
-                                Connecté : Coordination GT1
+                                Connecté : Coordination Conserverie Solidaire
                             </span>
                         </div>
                         <button
@@ -1376,11 +1420,11 @@ Toute modification ou distribution doit conserver cette mention.
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="bg-white rounded-md shadow-sm border border-slate-200 p-4">
                         <div class="text-slate-500 text-[11px] font-bold uppercase flex items-center justify-between">
-                            <span>Gisements proposés</span>
+                            <span>Lots proposés</span>
                             <i class="fa-solid fa-tractor text-dixgreen"></i>
                         </div>
                         <div id="op-kpi-lots" class="text-2xl sm:text-3xl font-heading font-bold text-dixgreen mt-1">2,7 T</div>
-                        <div id="op-kpi-lots-sub" class="text-[11px] text-slate-400">2 lots disponibles en amont</div>
+                        <div id="op-kpi-lots-sub" class="text-[11px] text-slate-400">2 lots disponibles</div>
                     </div>
                     <div class="bg-white rounded-md shadow-sm border border-slate-200 p-4">
                         <div class="text-slate-500 text-[11px] font-bold uppercase flex items-center justify-between">
@@ -1416,9 +1460,9 @@ Toute modification ou distribution doit conserver cette mention.
                             <span>Calendrier Partagé des Récoltes, Fournées &amp; Distributions</span>
                         </h2>
                         <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
-                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-dixgreen inline-block"></span> Lot proposé</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Transformation Cité</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block"></span> Distribution BA14 / CCAS</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-dixgreen inline-block"></span> Lot proposé</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-amber-500 inline-block"></span> Transformation Cité</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-sky-600 inline-block"></span> Distribution BA14 / CCAS</span>
                         </div>
                     </div>
                     <div id="op-timeline" class="timeline-container">
@@ -1481,8 +1525,8 @@ Toute modification ou distribution doit conserver cette mention.
                             </div>
 
                             <div class="bg-slate-50 rounded p-3.5 border border-slate-200 text-xs text-slate-600">
-                                <strong class="text-dixdark block mb-1"><i class="fa-solid fa-boxes-stacked mr-1"></i> Standard logistique retenu :</strong>
-                                Collecte privilégiée en caisses plastiques réemployables type <strong>IFCO</strong> ou palox, stockage tampon à la <strong>Banque Alimentaire (Bretteville-sur-Odon)</strong> et navettes régulières vers <strong>La Cité de l'Alimentation (Hérouville-Saint-Clair)</strong>.
+                                <strong class="text-dixdark block mb-1"><i class="fa-solid fa-boxes-stacked mr-1"></i> Organisation logistique :</strong>
+                                Collecte privilégiée en caisses plastiques réemployables ou palox, stockage tampon à la <strong>Banque Alimentaire (Bretteville-sur-Odon)</strong> et navettes régulières vers <strong>La Cité de l'Alimentation (Hérouville-Saint-Clair)</strong>.
                             </div>
                         </div>
                     </div>
@@ -1492,7 +1536,7 @@ Toute modification ou distribution doit conserver cette mention.
                 <div id="subview-lots" class="op-subview space-y-4">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white p-5 rounded-md border border-slate-200 shadow-sm">
                         <div>
-                            <h3 class="font-heading text-2xl uppercase text-dixdark font-bold">1. Gisements &amp; Lots Agricoles Proposés</h3>
+                            <h3 class="font-heading text-2xl uppercase text-dixdark font-bold">1. Lots Agricoles Proposés</h3>
                             <p class="text-xs sm:text-sm text-slate-500">Déclarez un surplus homogène (500 kg à 2 tonnes+) pour organiser son enlèvement et sa mise en bocal.</p>
                         </div>
                         <button
@@ -1758,7 +1802,7 @@ Toute modification ou distribution doit conserver cette mention.
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Conditionnement</label>
                         <select id="lot-cond" class="w-full border border-slate-300 rounded p-2.5 text-sm bg-slate-50">
-                            <option value="Caisses IFCO">Caisses plastiques IFCO</option>
+                            <option value="Caisses plastiques réemployables">Caisses plastiques réemployables</option>
                             <option value="Palox bois">Palox bois</option>
                             <option value="Caisses sur palettes">Caisses sur palettes</option>
                         </select>
@@ -2146,7 +2190,7 @@ Toute modification ou distribution doit conserver cette mention.
                         `;
                     }
 
-                    // Vignette illustrée en ligne claire géométrique (esprit bocal à signer) tant que logoUrl est vide
+                    // Vignette illustrée en ligne claire géométrique tant que logoUrl est vide
                     return `
                         <div class="bg-white border border-slate-200 p-2.5 h-24 flex flex-col items-center justify-between text-center">
                             <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-slate-50 border border-slate-200 text-slate-600">
@@ -2590,6 +2634,37 @@ Toute modification ou distribution doit conserver cette mention.
             // ===============================================================
             // PAGE 3 : AUTHENTIFICATION PRIVÉE & PORTAIL OPÉRATIONNEL
             // ===============================================================
+            openPortalSession: function (account, isDemo = false) {
+                const errBox = document.getElementById('portal-login-error');
+                if (errBox) errBox.classList.add('hidden');
+                this.currentUser = account;
+
+                document.getElementById('portail-auth-gate')?.classList.add('hidden');
+                document.getElementById('portail-private-content')?.classList.remove('hidden');
+
+                const lbl = document.getElementById('portail-user-label');
+                if (lbl) lbl.textContent = `${isDemo ? 'Mode démo' : 'Connecté'} : ${account.nom}`;
+
+                const lockIcon = document.getElementById('nav-portail-icon');
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open text-[11px]';
+
+                const idInp = document.getElementById('portal-id');
+                const pwdInp = document.getElementById('portal-pwd');
+                if (idInp) idInp.value = '';
+                if (pwdInp) pwdInp.value = '';
+
+                this.renderPortalAll();
+                this.switchOpTab(account.defaultTab || 'overview');
+                this.showToast(`Bienvenue ${account.nom}${isDemo ? ' (Mode démo)' : ''} !`);
+            },
+
+            demoPortalLogin: function (accountId) {
+                const account = db.accounts.find(a => a.id === accountId) || db.accounts[0];
+                if (account) {
+                    this.openPortalSession(account, true);
+                }
+            },
+
             handlePortalLogin: function (e) {
                 e.preventDefault();
                 const idVal = (document.getElementById('portal-id')?.value || '').trim().toUpperCase();
@@ -2603,24 +2678,7 @@ Toute modification ou distribution doit conserver cette mention.
                     return;
                 }
 
-                if (errBox) errBox.classList.add('hidden');
-                this.currentUser = account;
-
-                document.getElementById('portail-auth-gate')?.classList.add('hidden');
-                document.getElementById('portail-private-content')?.classList.remove('hidden');
-
-                const lbl = document.getElementById('portail-user-label');
-                if (lbl) lbl.textContent = `Connecté : ${account.nom}`;
-
-                const lockIcon = document.getElementById('nav-portail-icon');
-                if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open text-xs';
-
-                document.getElementById('portal-id').value = '';
-                document.getElementById('portal-pwd').value = '';
-
-                this.renderPortalAll();
-                this.switchOpTab(account.defaultTab || 'overview');
-                this.showToast(`Bienvenue ${account.nom} !`);
+                this.openPortalSession(account, false);
             },
 
             logoutPortal: function () {
@@ -2629,7 +2687,7 @@ Toute modification ou distribution doit conserver cette mention.
                 document.getElementById('portail-auth-gate')?.classList.remove('hidden');
 
                 const lockIcon = document.getElementById('nav-portail-icon');
-                if (lockIcon) lockIcon.className = 'fa-solid fa-lock text-xs';
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock text-[11px]';
 
                 this.showToast('Session opérationnelle fermée.');
             },
@@ -2859,7 +2917,7 @@ Toute modification ou distribution doit conserver cette mention.
                 const produit = document.getElementById('lot-produit')?.value || "Courgettes d'été";
                 const kg = Math.max(100, parseInt(document.getElementById('lot-kg')?.value || '1000', 10));
                 const mois = document.getElementById('lot-mois')?.value || '2027-07';
-                const cond = document.getElementById('lot-cond')?.value || 'Caisses plastiques';
+                const cond = document.getElementById('lot-cond')?.value || 'Caisses plastiques réemployables';
                 const logistique = document.getElementById('lot-log')?.value || 'Enlèvement SOLAAL';
 
                 const newLot = {
